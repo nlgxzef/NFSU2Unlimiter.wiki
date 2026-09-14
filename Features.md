@@ -101,10 +101,12 @@ Unlimiter allows extensive configuration through a set of .ini files.
 > * Part camera info is used when you are customizing your parts.
 > * Default part camera infos are available in `[_Sedans/_SUVs]_<SLOT>.ini` files.
 > * If you want to modify the angle of a specific part for a specific car, copy any file and rename it to `<CARNAME>_<SLOT>.ini`.
+
 > UnlimiterData\\CameraInfo\\Static
 > * Static camera info is used when you are in a car select, main, category or performance menu.
 > * Default static camera infos are available in `[_Sedans/_SUVs].ini` files.
 > * If you want to modify the angle of a specific car, copy any file and rename it to `<CARNAME>.ini`.
+
 > UnlimiterData\\CameraInfo\\Vinyl
 > * Vinyl camera info is used when you are customizing your vinyls.
 > * Default vinyl camera infos are available in `[_Sedans/_SUVs]_VINYL_LAYER0_<INDEX>.ini` files.
