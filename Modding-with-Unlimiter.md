@@ -40,6 +40,8 @@ These attributes are useful if you want to use different values per body kit ins
 ***
 
 ### Bumpers and Skirts (FRONT/REAR_BUMPER & SKIRT)
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
 | DOORLINE | + | Key | Replaces doorline texture to get used with this body kit. Requires the part to have an upgrade level. | CARNAME_DOORLINE_CUSTOM_KIT |
 | DOORLINE_MASK | + | Key | Replaces doorline texture to get used with this body kit. Requires the part to have an upgrade level. | CARNAME_DOORLINE_CUSTOM_KIT_MASK |
 
