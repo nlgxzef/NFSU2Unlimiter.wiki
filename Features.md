@@ -95,6 +95,21 @@ Unlimiter allows extensive configuration through a set of .ini files.
 > * If the index matches no other group, gets added as a new group.
 > * Note that only indexes 29 and 30 are not used by the vanilla game.
 
+### UnlimiterData\\CameraInfo
+* Contains camera information in 3 different directories:
+> UnlimiterData\\CameraInfo\\Part
+> * Part camera info is used when you are customizing your parts.
+> * Default part camera infos are available in `[_Sedans/_SUVs]_<SLOT>.ini` files.
+> * If you want to modify the angle of a specific part for a specific car, copy any file and rename it to `<CARNAME>_<SLOT>.ini`.
+> UnlimiterData\\CameraInfo\\Static
+> * Static camera info is used when you are in a car select, main, category or performance menu.
+> * Default static camera infos are available in `[_Sedans/_SUVs].ini` files.
+> * If you want to modify the angle of a specific car, copy any file and rename it to `<CARNAME>.ini`.
+> UnlimiterData\\CameraInfo\\Vinyl
+> * Vinyl camera info is used when you are customizing your vinyls.
+> * Default vinyl camera infos are available in `[_Sedans/_SUVs]_VINYL_LAYER0_<INDEX>.ini` files.
+> * If you want to modify the angle of a specific vinyl index for a specific car, copy any file and rename it to `<CARNAME>_VINYL_LAYER0_<INDEX>.ini`.
+
 ***
 
 ## FNG Modifications
