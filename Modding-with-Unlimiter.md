@@ -1,3 +1,5 @@
+[WORK IN PROGRESS. TODO: Check all available attributes for each part, sort them by category and backport whatever is possible from MW ULv4 for parity.]
+
 In this section, you will find some key points to build mods which utilize Unlimiter's features.
 
 # Configuration
@@ -28,7 +30,7 @@ NFSU2 Unlimiter adds a bunch of part attributes (vanilla and custom) to allow mo
 
 ## Attributes you can add to specific car parts
 
-### Body Kits (BODY/WIDE_BODY)
+### Body Kits (BODY & WIDE_BODY)
 These attributes are useful if you want to use different values per body kit instead of the fixed values in CarTypeInfo.  
 | Attribute Name | Custom? | Type | Description | Example |
 |---|---|---|---|---|
@@ -47,11 +49,35 @@ These attributes are useful if you want to use different values per body kit ins
 
 ***
 
+### Front/Rear Fender Flares / Quarter Panels (FENDER & QUARTER)
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| FRONT_TIRE_OFFSET | + | Floating | Adds offset (like spacers) to the front wheels. [meters] | 0.025 |
+| REAR_TIRE_OFFSET | + | Floating | Adds offset (like spacers) to the rear wheels. [meters] | 0.05 |
+
+***
+
 ### Interior (BASE)
 Interior parts can replace the CARNAME_INTERIOR texture with anything else. 
 | Attribute Name | Custom? | Type | Description | Example |
 |---|---|---|---|---|
 | TEXTURE_NAME |  | Key | Sets the texture to replace the one used for the interior. Its normal map will also get replaced. | CARNAME_STYLE03_INTERIOR |
+
+***
+
+### Hood (HOOD)
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| UNPAINTABLE |  | Boolean | Sets if the part is paintable. If not added, vanilla defaults will get applied. (Upgrade Level 0-2 = True, 3 = False) | False |
+
+***
+
+### Engine (ENGINE)
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| UNPAINTABLE |  | Boolean | Sets if the part is paintable. If not added, vanilla defaults will get applied. (Upgrade Level 0-2 = True, 3 = False) | False |
+| NEON | + | Boolean | Sets if the part can have neons. If not added, vanilla defaults will get applied. (Upgrade Level 0-2 = False, 3 = True) | False |
+
 ***
 
 ### Attachments (DAMAGE_FRONT/LEFT/RIGHT/REAR/TOP)
