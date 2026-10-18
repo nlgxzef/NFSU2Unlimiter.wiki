@@ -186,7 +186,7 @@ You are free to use any file name for the configurations as long as you don't ha
 
 ## Backwards Compatibility with Legacy Car Sound Tuner
 
-Unfortunately, Unlimiter Car Sound Tuner is **not compatible** with Legacy Car Sound Tuner. But it has checks to detect if Legacy Car Sound Tuner is present to offer an upgrade while the game is starting.
+Unlimiter Car Sound Tuner is **partially** compatible with Legacy Car Sound Tuner. It can load Legacy Car Sound Tuner's data but it's suggested to upgrade to Unlimiter's Car Sound Tuner instead. Unlimiter has checks to detect if Legacy Car Sound Tuner is present to offer an upgrade while the game is starting.
 
 <img width="456" height="202" alt="image" src="https://github.com/user-attachments/assets/da403843-05e2-4e45-90a2-038bdfb06312" />
 
@@ -199,7 +199,7 @@ After the upgrade is done, another popup will appear.
 
 Tap/clicking OK will disable the option, Legacy Car Sound Tuner by modifying its configuration and close the game.
 
-You can also force an upgrade even when you don't have Legacy Car Sound Tuner present if you change this variable in **NFSU2UnlimiterSettings.ini**:
+You can force an upgrade even when you don't have Legacy Car Sound Tuner present if you change this variable in **NFSU2UnlimiterSettings.ini**:
 ```ini
 [Sound]
 // ...
@@ -214,6 +214,15 @@ You can also skip this check entirely:
 SkipLegacyCSTCheck = 0              // Skips checking for Legacy Car Sound Tuner. (0 = False (Default), 1 = True)
 // ...
 ```
+
+Or, you can keep using Legacy Car Sound Tuner data:
+```ini
+[Sound]
+// ...
+UseLegacyCSTData = 0                // Allows using Legacy Car Sound Tuner data instead of Unlimiter's. (0 = False (Default), 1 = True)
+// ...
+```
+> If this option is enabled, Unlimiter will also disable Legacy Car Sound Tuner detection and upgrade prompt as if you have enabled **SkipLegacyCSTCheck**.
 
 ## Exporting Vanilla Car Sound Data
 
