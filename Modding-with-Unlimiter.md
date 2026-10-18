@@ -24,7 +24,7 @@ NFSU2 Unlimiter adds a bunch of part attributes (vanilla and custom) to allow mo
 | COST | + | Integer | Sets the cost of the part for career mode. | 1337 |
 | REP | + | Integer | Sets the rep (visual rating) of the part for career mode. | 727 |
 
-> You need to add these attributes to the very first part if you want to use them with paired parts. (LEFT_HEADLIGHT, LEFT_BRAKELIGHT, LEFT_SIDE_MIRROR, etc.)
+> You need to add these attributes to the very first part if you want to use them with paired parts.
 
 ***
 
@@ -125,10 +125,11 @@ Since Unlimiter v4, attachments can be used to replace textures using the genera
 | RED2 |  | Integer | Sets the red amount of the flare color for RIGHT_HEADLIGHT position marker. [0-255] | 180 |
 | GREEN2 |  | Integer | Sets the green amount of the flare color for RIGHT_HEADLIGHT position marker. [0-255] | 60 |
 | BLUE2 |  | Integer | Sets the blue amount of the flare color for RIGHT_HEADLIGHT position marker. [0-255] | 40 |
+| US_PARKING_LIGHTS | + | Boolean | Forces front signals (FRONT_LEFT/RIGHT_SIGNAL) on with headlights. They will still blink when they are used as turn signals / hazard lights. | True |
 
 ***
 
-### Neon (BRAKELIGHT)
+### Neon (NEON)
 | Attribute Name | Custom? | Type | Description | Example |
 |---|---|---|---|---|
 | LED | + | Boolean | Hides tubes rendered via position markers. Also hides the part from Engine, Trunk and Cabin Neon categories. | True |
@@ -157,3 +158,41 @@ Since Unlimiter v4, attachments can be used to replace textures using the genera
 | Attribute Name | Custom? | Type | Description | Example |
 |---|---|---|---|---|
 | NUM_DECALS |  | Integer | Declares number of slots to install decals onto this decal dummy part. If not set, it's 1 for windows, 1 or 2 (according to layout) for quarter panels and 6 for doors. | 4 |
+
+***
+
+### Exhaust Flame (MISC)
+It uses VINYL_PAINT part group by default so you have the same options as the vinyl colors.  
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| RED |  | Integer | Sets the red amount of the flame color. [0-255] | 180 |
+| GREEN |  | Integer | Sets the green amount of the flame color. [0-255] | 60 |
+| BLUE |  | Integer | Sets the blue amount of the flame color. [0-255] | 40 |
+> * The very first part (VINYL_L1_COLOR01) in the list is considered stock as it is too dark to provide a custom color.  
+> * It also customizes Nitrous Gauge color on HUD if the **NOSGaugeColorFromExhaustFlame** option is enabled in **NFSU2UnlimiterSettings.ini**.  
+> * Uses its own AcidEmitter called XES_NOS_FlameA_UL with group CARFX_NITRO_UL and texture SFX_FIREB_UL.
+
+***
+
+### Tire Smoke (WHEEL_MANUFACTURER)
+It uses VINYL_PAINT part group by default so you have the same options as the vinyl colors.  
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| RED |  | Integer | Sets the red amount of the flame color. [0-255] | 180 |
+| GREEN |  | Integer | Sets the green amount of the flame color. [0-255] | 60 |
+| BLUE |  | Integer | Sets the blue amount of the flame color. [0-255] | 40 |
+> * The very first part (VINYL_L1_COLOR01) in the list is considered stock as it is too dark to provide a custom color.  
+
+***
+
+### License Plate (LICENSE_PLATE)
+Since v4.0.0.800, License Plates have given their own texture replacement table. These set of attributes let you customize them further.  
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| TEXTURE_NAME |  | Key | Sets a custom main/background texture to use. If not set, LICENSE_PLATE or the texture assigned to the model itself is used as default. | LICENSE_PLATE_CUSTOM |
+| MORPHTARGET_NUM |  | Integer | Declares number of customizable aspect of this license plate. First 2 is used for frame and stickers (not yet implemented) and the rest is used for characters. | 9 |
+> This texture replacement table adds 11 dynamic texture names to assign while compiling a geometry for your license plate part(s):
+> * LICENSE_PLATE
+> * LICENSE_PLATE_FRAME (Not yet implemented, will default to DEFAULTALPHA)
+> * LICENSE_PLATE_STICKERS (Not yet implemented, will default to DEFAULTALPHA)
+> * LICENSE_PLATE_DIGIT1-9 (Gets replaced with LP_CHAR_x/DASH by the first few characters in the driver/profile name. The name gets centered if it's shorter than the number of allowed characters. For example: A part with MORPHTARGET_NUM set to 11 will show TEST as ..TEST...)
