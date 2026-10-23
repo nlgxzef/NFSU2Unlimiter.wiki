@@ -190,9 +190,33 @@ Since v4.0.0.800, License Plates have given their own texture replacement table.
 | Attribute Name | Custom? | Type | Description | Example |
 |---|---|---|---|---|
 | TEXTURE_NAME |  | Key | Sets a custom main/background texture to use. If not set, LICENSE_PLATE or the texture assigned to the model itself is used as default. | LICENSE_PLATE_CUSTOM |
+| TEXTURE_NAME_FRAME | + | Key | Sets a custom frame texture to use. If not set, LICENSE_PLATE_FRAME or the texture assigned to the model itself is used as default. | LICENSE_PLATE_FRAME |
+| TEXTURE_NAME_STICKERS | + | Key | Sets a custom stickers texture to use. If not set, LICENSE_PLATE_STICKERS or the texture assigned to the model itself is used as default. | LICENSE_PLATE_STICKERS |
+| TEXTURE_NAME_CHAR_PREFIX | + | Key | Sets a custom prefix for the character textures to use. If not set, LP_CHAR is used as default. | LP_CHAR |
 | MORPHTARGET_NUM |  | Integer | Declares number of customizable aspect of this license plate. First 2 is used for frame and stickers (not yet implemented) and the rest is used for characters. | 9 |
-> This texture replacement table adds 11 dynamic texture names to assign while compiling a geometry for your license plate part(s):
+> This texture replacement table adds 12 dynamic texture names to assign while compiling a geometry for your license plate part(s):
 > * LICENSE_PLATE
-> * LICENSE_PLATE_FRAME (Not yet implemented, will default to DEFAULTALPHA)
-> * LICENSE_PLATE_STICKERS (Not yet implemented, will default to DEFAULTALPHA)
-> * LICENSE_PLATE_DIGIT1-9 (Gets replaced with LP_CHAR_x/DASH by the first few characters in the driver/profile name. The name gets centered if it's shorter than the number of allowed characters. For example: A part with MORPHTARGET_NUM set to 11 will show TEST as ..TEST...)
+> * LICENSE_PLATE_FRAME
+> * LICENSE_PLATE_STICKERS
+> * LICENSE_PLATE_DIGIT1-9 (Gets replaced with (TEXTURE_NAME_CHAR_PREFIX)_x/DASH by the first few characters in the driver/profile name. The name gets centered if it's shorter than the number of allowed characters. For example: A part with MORPHTARGET_NUM set to 11 will show TEST as ..TEST...)
+
+***
+
+# Part Linking
+This feature allows you to hide/replace other parts with the part you install. For example, it can be used to make front/rear-end swaps.  
+Part Linking has many custom attributes that you can apply.
+
+### Main Part
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| SWAPSLOT_*{SLOT}* | + | Key | Sets a filter key for the target part slot. When you install this part, the part is in the <SLOT> will get checked first if it matches the filter. If not, first available part that matches the filter will get installed. | FACELIFT |
+| HIDESLOT_*{SLOT}* | + | Boolean | Hides the part applied onto the target part slot. The slot also gets hidden from the menus. | True |
+
+### Target Part
+| Attribute Name | Custom? | Type | Description | Example |
+|---|---|---|---|---|
+| HIDE_MENU & HIDEMENU | + | Boolean | The part is hidden from the customization menu. | True |
+| SWAPSLOT_FILTER & SWAPSLOT_FILTER_x (x = 0-9) | + | Boolean | Filter to match the one from the main part before applying the swap. A part can have multiple filters. The part will be available if any of the filters given via this attribute matches with the one from the main part. | FACELIFT |
+
+> You need to replace *{SLOT}* with a [Car Slot ID Name](https://github.com/nlgxzef/NFSU2Unlimiter/blob/master/CarSlotID.h) without including the CARSLOTID_ prefix.
+> - For example, if you want your part to have a filter for the headlights, you need to add the attribute with name **SWAPSLOT_HEADLIGHT** instead of **SWAPSLOT_CARSLOTID_HEADLIGHT**.
