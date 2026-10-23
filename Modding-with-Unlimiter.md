@@ -216,7 +216,7 @@ Part Linking has many custom attributes that you can apply.
 | Attribute Name | Custom? | Type | Description | Example |
 |---|---|---|---|---|
 | HIDE_MENU & HIDEMENU | + | Boolean | The part is hidden from the customization menu. | True |
-| SWAPSLOT_FILTER & SWAPSLOT_FILTER_x (x = 0-9) | + | Boolean | Filter to match the one from the main part before applying the swap. A part can have multiple filters. The part will be available if any of the filters given via this attribute matches with the one from the main part. | FACELIFT |
+| SWAPSLOT_FILTER & SWAPSLOT_FILTER_x (x = 0-9) | + | Key | Filter to match the one from the main part before applying the swap. A part can have multiple filters. The part will be available if any of the filters given via this attribute matches with the one from the main part. | FACELIFT |
 
 > You need to replace *{SLOT}* with a [Car Slot ID Name](https://github.com/nlgxzef/NFSU2Unlimiter/blob/master/CarSlotID.h) without including the CARSLOTID_ prefix.
 > - For example, if you want your part to have a filter for the headlights, you need to add the attribute with name **SWAPSLOT_HEADLIGHT** instead of **SWAPSLOT_CARSLOTID_HEADLIGHT**.
