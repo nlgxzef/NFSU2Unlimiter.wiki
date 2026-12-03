@@ -61,15 +61,6 @@ With the rewrite on, these game bugs are always fixed. None of them has an optio
 - **Distant cars show carbon fibre parts as carbon fibre.** The game painted every distant part with the car's paint.
 - **Spinners are drawn per axle.** A spinner on the rear rims alone is drawn. The game only drew spinners when the front rims had one.
 
-## Differences from the game you might notice
-
-Even with every option set to `0`, the rewrite differs from the original game in a few small ways:
-
-- **Tire masks aren't drawn.** Unlimiter already turns them off without the rewrite.
-- **The trunk audio always shows the real components.** Unlimiter already does this without the rewrite; the game shows a placeholder in game.
-- **The projected car shadow is calculated with the correct values.** The original reads a value it never set.
-- **Distant cars still don't draw spinners**, the same as the game.
-
 ## Compatibility with other Unlimiter features
 
 The rewrite already includes all of Unlimiter's changes to these two functions, so these features work the same with it
@@ -83,6 +74,13 @@ on or off. They keep their own settings:
 - the trunk audio and engine bay lighting.
 
 Turning the rewrite off goes back to the game's functions with those same changes.
+
+## Other stuff worth noting
+
+- **Tire masks aren't drawn.** Unlimiter already turns them off since v1.1.
+- **The trunk audio always shows the real components.** Unlimiter already does this since v3.
+- **The projected car shadow is calculated with the correct values.** The original reads a value it never set.
+- **Distant cars still don't draw spinners**, the same as the game.
 
 ## Troubleshooting
 
