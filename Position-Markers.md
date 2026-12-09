@@ -91,7 +91,7 @@ Use `ry` to stand the plate up and tilt it:
   up by 14.6 degrees.
 - A value below -90 tilts the plate's face down.
 
-Unlimiter ships `MARKERS.ini` files that add a rear license plate to every traffic car. For example,
+For example, you can create a `MARKERS.ini` file for Underground 2's default TAXI to add a rear license plate to it.
 `CARS\TAXI\MARKERS.ini`:
 
 ```ini
